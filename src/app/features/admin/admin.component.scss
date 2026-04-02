@@ -1,0 +1,85 @@
+.admin {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px;
+
+  &__title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-color, #1d3557);
+    margin-bottom: 32px;
+  }
+
+  &__tab-content {
+    padding: 24px 0;
+  }
+
+  &__tab-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+  }
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+
+  @media (min-width: 1024px) { grid-template-columns: repeat(4, 1fr); }
+}
+
+.kpi-card {
+  background: #fff;
+  border-radius: 8px;
+  border-top: 4px solid;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__value {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary-color, #1d3557);
+    margin: 0 0 4px;
+  }
+
+  &__label {
+    font-size: 0.82rem;
+    color: #6b7280;
+    margin: 0;
+  }
+}
+
+.admin-table {
+  width: 100%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.status-chip {
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  padding: 2px 8px !important;
+  min-height: 24px !important;
+
+  &--pending { background: #fef9c3 !important; color: #ca8a04 !important; }
+  &--confirmed { background: #dcfce7 !important; color: #16a34a !important; }
+  &--shipped { background: #dbeafe !important; color: #2563eb !important; }
+  &--delivered { background: #d1fae5 !important; color: #059669 !important; }
+  &--cancelled { background: #fee2e2 !important; color: #dc2626 !important; }
+}

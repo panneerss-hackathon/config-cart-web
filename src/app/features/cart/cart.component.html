@@ -1,0 +1,92 @@
+<cc-navbar />
+
+<div class="cart-page">
+  <div class="cart-page__inner">
+    <h1 class="cart-page__title">Shopping Cart
+      <span class="cart-page__count" *ngIf="cartStore.itemCount() > 0">({{ cartStore.itemCount() }} items)</span>
+    </h1>
+
+    <!-- Empty State -->
+    <div *ngIf="cartStore.isEmpty(); else cartContent" class="cart-empty">
+      <mat-icon>shopping_cart</mat-icon>
+      <h2>Your cart is empty</h2>
+      <p>Looks like you haven't added anything yet.</p>
+      <a mat-flat-button color="warn" routerLink="/products">Start Shopping</a>
+    </div>
+
+    <ng-template #cartContent>
+      <div class="cart-layout">
+
+        <!-- Cart Items -->
+        <div class="cart-items">
+          <div *ngFor="let item of cartStore.items()" class="cart-item">
+            <img [src]="item.imageUrl || 'assets/placeholder.png'" [alt]="item.name" class="cart-item__img" />
+            <div class="cart-item__info">
+              <p class="cart-item__name">{{ item.name }}</p>
+              <p class="cart-item__attrs" *ngIf="item.attributes">
+                <span *ngFor="let attr of item.attributes | keyvalue">{{ attr.key | titlecase }}: {{ attr.value }}</span>
+              </p>
+              <p class="cart-item__sku">SKU: {{ item.sku }}</p>
+            </div>
+            <div class="cart-item__qty">
+              <button mat-icon-button (click)="updateQuantity(item.id, item.quantity - 1)">
+                <mat-icon>remove</mat-icon>
+              </button>
+              <span>{{ item.quantity }}</span>
+              <button mat-icon-button (click)="updateQuantity(item.id, item.quantity + 1)">
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+            <div class="cart-item__price">{{ item.subtotal | ccCurrency }}</div>
+            <button mat-icon-button class="cart-item__remove" (click)="cartStore.removeItem(item.id)">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <aside class="order-summary">
+          <h3 class="order-summary__title">Order Summary</h3>
+
+          <div class="order-summary__row">
+            <span>Subtotal ({{ cartStore.itemCount() }} items)</span>
+            <span>{{ cartStore.subtotal() | ccCurrency }}</span>
+          </div>
+          <div class="order-summary__row">
+            <span>Shipping</span>
+            <span [class.free]="shippingCost === 0">{{ shippingCost === 0 ? 'FREE' : (shippingCost | ccCurrency) }}</span>
+          </div>
+          <div class="order-summary__row" *ngIf="couponDiscount > 0">
+            <span>Coupon Discount</span>
+            <span class="discount">-{{ couponDiscount | ccCurrency }}</span>
+          </div>
+
+          <mat-divider />
+
+          <div class="order-summary__total">
+            <span>Total</span>
+            <span>{{ total | ccCurrency }}</span>
+          </div>
+
+          <!-- Coupon -->
+          <div *ccFeature="'coupons'" class="order-summary__coupon">
+            <input [(ngModel)]="couponCode" placeholder="Coupon code" class="coupon-input" />
+            <button mat-stroked-button color="warn" (click)="applyCoupon()">Apply</button>
+          </div>
+
+          <div class="order-summary__shipping-note" *ngIf="shippingCost > 0">
+            Add {{ freeShippingThreshold - cartStore.subtotal() | ccCurrency }} more for free shipping
+          </div>
+
+          <button mat-flat-button color="warn" class="order-summary__checkout-btn" (click)="checkout()">
+            Proceed to Checkout <mat-icon>arrow_forward</mat-icon>
+          </button>
+
+          <a routerLink="/products" mat-button class="order-summary__continue">Continue Shopping</a>
+        </aside>
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+<cc-footer />

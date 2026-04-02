@@ -1,0 +1,114 @@
+<nav class="navbar">
+  <div class="navbar__inner">
+
+    <!-- Logo -->
+    <a routerLink="/" class="navbar__logo">
+      <div class="navbar__logo-icon">CC</div>
+      <span class="navbar__logo-text">{{ configStore.tenantName() || 'ConfigCart' }}</span>
+    </a>
+
+    <!-- Search -->
+    <form class="navbar__search" (ngSubmit)="onSearch()">
+      <input
+        type="text"
+        placeholder="Search for products, brands..."
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+        name="search"
+        class="navbar__search-input"
+      />
+      <button type="submit" class="navbar__search-btn" mat-icon-button>
+        <mat-icon>search</mat-icon>
+      </button>
+    </form>
+
+    <!-- Desktop Links -->
+    <div class="navbar__links">
+      <a routerLink="/products" routerLinkActive="active" class="navbar__link">Products</a>
+      <div class="navbar__dropdown">
+        <button class="navbar__link navbar__dropdown-trigger">
+          Categories <mat-icon class="navbar__chevron">expand_more</mat-icon>
+        </button>
+        <div class="navbar__dropdown-menu">
+          <a *ngFor="let cat of categories" [routerLink]="['/products']" [queryParams]="{ category: cat }" class="navbar__dropdown-item">
+            {{ cat }}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="navbar__actions">
+      <!-- Mobile search -->
+      <button mat-icon-button class="navbar__action-btn navbar__action-btn--mobile" (click)="onSearch()">
+        <mat-icon>search</mat-icon>
+      </button>
+
+      <!-- Cart -->
+      <a routerLink="/cart" mat-icon-button class="navbar__action-btn">
+        <mat-icon [matBadge]="cartStore.itemCount() > 0 ? cartStore.itemCount() : null" matBadgeColor="warn" matBadgeSize="small">
+          shopping_cart
+        </mat-icon>
+      </a>
+
+      <!-- User -->
+      <ng-container *ngIf="authStore.isLoggedIn(); else loginBtn">
+        <button mat-icon-button [matMenuTriggerFor]="userMenu" class="navbar__action-btn">
+          <mat-icon>account_circle</mat-icon>
+        </button>
+        <mat-menu #userMenu="matMenu">
+          <a mat-menu-item routerLink="/account/profile">
+            <mat-icon>person</mat-icon> My Profile
+          </a>
+          <a mat-menu-item routerLink="/account/orders">
+            <mat-icon>receipt_long</mat-icon> My Orders
+          </a>
+          <a *ngIf="authStore.isAdmin()" mat-menu-item routerLink="/admin">
+            <mat-icon>admin_panel_settings</mat-icon> Admin Dashboard
+          </a>
+          <button mat-menu-item (click)="onLogout()">
+            <mat-icon>logout</mat-icon> Logout
+          </button>
+        </mat-menu>
+      </ng-container>
+      <ng-template #loginBtn>
+        <a routerLink="/auth/login" mat-icon-button class="navbar__action-btn">
+          <mat-icon>person_outline</mat-icon>
+        </a>
+      </ng-template>
+
+      <!-- Mobile hamburger -->
+      <button mat-icon-button class="navbar__hamburger" (click)="toggleMobileMenu()">
+        <mat-icon>{{ mobileMenuOpen() ? 'close' : 'menu' }}</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Category bar (desktop) -->
+  <div class="navbar__category-bar">
+    <div class="navbar__category-bar-inner">
+      <a *ngFor="let cat of categories" [routerLink]="['/products']" [queryParams]="{ category: cat }" class="navbar__category-link">
+        {{ cat }}
+      </a>
+      <a routerLink="/products" class="navbar__category-link navbar__category-link--all">View All →</a>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="navbar__mobile-menu" [class.open]="mobileMenuOpen()">
+    <form class="navbar__mobile-search" (ngSubmit)="onSearch()">
+      <input
+        type="text"
+        placeholder="Search for products..."
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+        name="mobileSearch"
+        class="navbar__search-input"
+      />
+    </form>
+    <a *ngFor="let cat of categories" [routerLink]="['/products']" [queryParams]="{ category: cat }" (click)="mobileMenuOpen.set(false)" class="navbar__mobile-link">
+      {{ cat }}
+    </a>
+    <a routerLink="/auth/login" (click)="mobileMenuOpen.set(false)" class="navbar__mobile-link">Login / Register</a>
+  </div>
+</nav>

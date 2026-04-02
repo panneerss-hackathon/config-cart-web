@@ -1,0 +1,146 @@
+<cc-navbar />
+
+<!-- Hero Banner -->
+<section class="hero" *ngIf="heroBanners.length > 0; else defaultHero">
+  <img [src]="heroBanners[0].imageUrl" alt="Hero" class="hero__img" />
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <div class="hero__text">
+      <span class="hero__badge">New Arrivals 2026</span>
+      <h1 class="hero__title">{{ heroBanners[0].title }}</h1>
+      <p class="hero__subtitle">Shop premium products curated for the modern lifestyle.</p>
+      <div class="hero__cta">
+        <button mat-flat-button color="warn" class="hero__btn-primary" (click)="navigateTo('/products')">
+          {{ heroBanners[0].ctaLabel }} <mat-icon>arrow_forward</mat-icon>
+        </button>
+        <button mat-stroked-button class="hero__btn-secondary" (click)="navigateTo('/products', 'Fashion')">
+          Explore Collection
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="hero__stats">
+    <div *ngFor="let stat of stats" class="hero__stat">
+      <div class="hero__stat-value">{{ stat.value }}</div>
+      <div class="hero__stat-label">{{ stat.label }}</div>
+    </div>
+  </div>
+</section>
+
+<ng-template #defaultHero>
+  <section class="hero hero--default">
+    <div class="hero__content">
+      <div class="hero__text">
+        <span class="hero__badge">New Arrivals 2026</span>
+        <h1 class="hero__title">Discover the Latest Trends in Fashion</h1>
+        <p class="hero__subtitle">Shop premium products curated for the modern lifestyle.</p>
+        <div class="hero__cta">
+          <button mat-flat-button color="warn" class="hero__btn-primary" (click)="navigateTo('/products')">
+            Shop Now <mat-icon>arrow_forward</mat-icon>
+          </button>
+          <button mat-stroked-button class="hero__btn-secondary" (click)="navigateTo('/products', 'Fashion')">
+            Explore Collection
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</ng-template>
+
+<!-- Trust Badges -->
+<section class="trust-bar">
+  <div class="trust-bar__inner">
+    <div *ngFor="let badge of trustBadges" class="trust-bar__item">
+      <div class="trust-bar__icon"><mat-icon>{{ badge.icon }}</mat-icon></div>
+      <div>
+        <div class="trust-bar__label">{{ badge.label }}</div>
+        <div class="trust-bar__sub">{{ badge.sub }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="section" *ngIf="showCategories">
+  <div class="section__inner">
+    <div class="section__header">
+      <div>
+        <h2 class="section__title">Shop by Category</h2>
+        <p class="section__sub">Explore our wide range of categories</p>
+      </div>
+      <a routerLink="/products" class="section__link">View All <mat-icon>arrow_forward</mat-icon></a>
+    </div>
+    <!-- Category grid rendered from config -->
+    <div class="category-grid">
+      <a *ngFor="let cat of ['Fashion','Electronics','Home','Sports','Beauty','Books']"
+         [routerLink]="['/products']" [queryParams]="{ category: cat }" class="category-card">
+        <span class="category-card__name">{{ cat }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="section section--grey" *ngIf="showFeatured">
+  <div class="section__inner">
+    <div class="section__header">
+      <div>
+        <h2 class="section__title">Featured Products</h2>
+        <p class="section__sub">Handpicked products for you</p>
+      </div>
+      <a routerLink="/products" class="section__link">See All <mat-icon>arrow_forward</mat-icon></a>
+    </div>
+    <div class="product-scroll" *ngIf="!loading(); else skeletonRow">
+      <cc-product-card *ngFor="let p of featuredProducts()" [product]="p" class="product-scroll__item" />
+    </div>
+  </div>
+</section>
+
+<!-- Promo Banners -->
+<section class="section">
+  <div class="section__inner">
+    <div class="promo-grid">
+      <div *ngFor="let promo of promoCards" class="promo-card" [style.background]="promo.gradient">
+        <div class="promo-card__content">
+          <p class="promo-card__tag">{{ promo.tag }}</p>
+          <h3 class="promo-card__title" [innerHTML]="promo.title.replace('\n', '<br>')"></h3>
+          <button mat-flat-button [class]="'promo-card__btn promo-card__btn--' + promo.btnStyle"
+                  (click)="navigateTo('/products', promo.category)">
+            {{ promo.btnLabel }}
+          </button>
+        </div>
+        <span class="promo-card__emoji">{{ promo.emoji }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Best Sellers -->
+<section class="section">
+  <div class="section__inner">
+    <div class="section__header">
+      <div>
+        <h2 class="section__title">Best Sellers</h2>
+        <p class="section__sub">Most popular products this week</p>
+      </div>
+      <a routerLink="/products" class="section__link">View All Products <mat-icon>arrow_forward</mat-icon></a>
+    </div>
+    <div class="product-grid" *ngIf="!loading(); else skeletonGrid">
+      <cc-product-card *ngFor="let p of bestSellers()" [product]="p" />
+    </div>
+  </div>
+</section>
+
+<ng-template #skeletonRow>
+  <div class="product-scroll">
+    <div *ngFor="let i of [1,2,3,4,5]" class="skeleton product-scroll__item"></div>
+  </div>
+</ng-template>
+
+<ng-template #skeletonGrid>
+  <div class="product-grid">
+    <div *ngFor="let i of [1,2,3,4,5,6,7,8]" class="skeleton skeleton--card"></div>
+  </div>
+</ng-template>
+
+<cc-footer />

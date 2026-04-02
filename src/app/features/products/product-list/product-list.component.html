@@ -1,0 +1,92 @@
+<cc-navbar />
+
+<div class="product-list">
+  <div class="product-list__inner">
+
+    <!-- Sidebar Filters -->
+    <aside class="filters" [class.open]="filtersOpen()">
+      <div class="filters__header">
+        <h3 class="filters__title">Filters</h3>
+        <button mat-button color="warn" (click)="clearFilters()">Clear All</button>
+      </div>
+
+      <!-- Categories -->
+      <div class="filters__group">
+        <h4 class="filters__group-title">Category</h4>
+        <div *ngFor="let cat of ['Fashion','Electronics','Home','Sports','Beauty','Books']">
+          <mat-checkbox
+            [checked]="activeCategory === cat"
+            (change)="onCategoryFilter(cat, $event.checked)"
+            color="warn">
+            {{ cat }}
+          </mat-checkbox>
+        </div>
+      </div>
+
+      <!-- Price Range -->
+      <div class="filters__group">
+        <h4 class="filters__group-title">Price Range</h4>
+        <div class="filters__price">
+          <span>₹0</span>
+          <span>₹50,000</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="product-list__main">
+
+      <!-- Top bar -->
+      <div class="product-list__topbar">
+        <div class="product-list__info">
+          <span *ngIf="activeSearch" class="product-list__search-tag">
+            Results for: <strong>{{ activeSearch }}</strong>
+          </span>
+          <span *ngIf="activeCategory" class="product-list__search-tag">
+            Category: <strong>{{ activeCategory }}</strong>
+          </span>
+          <span class="product-list__count" *ngIf="pageMeta()">
+            {{ pageMeta()!.totalElements }} products
+          </span>
+        </div>
+        <div class="product-list__sort">
+          <button mat-stroked-button class="filters__toggle" (click)="filtersOpen.update(v => !v)">
+            <mat-icon>tune</mat-icon> Filters
+          </button>
+          <mat-select [(value)]="filters().sort" (selectionChange)="onSortChange($event.value)" class="sort-select">
+            <mat-option *ngFor="let opt of sortOptions" [value]="opt.value">{{ opt.label }}</mat-option>
+          </mat-select>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" *ngIf="!loading(); else skeletonGrid">
+        <cc-product-card *ngFor="let p of products()" [product]="p" />
+        <div *ngIf="products().length === 0" class="product-list__empty">
+          <mat-icon>search_off</mat-icon>
+          <p>No products found. Try adjusting your filters.</p>
+          <button mat-flat-button color="warn" (click)="clearFilters()">Clear Filters</button>
+        </div>
+      </div>
+
+      <ng-template #skeletonGrid>
+        <div class="product-grid">
+          <div *ngFor="let i of [1,2,3,4,5,6,7,8,9,10,11,12]" class="skeleton"></div>
+        </div>
+      </ng-template>
+
+      <!-- Pagination -->
+      <mat-paginator
+        *ngIf="pageMeta() && pageMeta()!.totalPages > 1"
+        [length]="pageMeta()!.totalElements"
+        [pageSize]="filters().size ?? 12"
+        [pageIndex]="filters().page ?? 0"
+        [pageSizeOptions]="[12, 24, 48]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons>
+      </mat-paginator>
+    </div>
+  </div>
+</div>
+
+<cc-footer />

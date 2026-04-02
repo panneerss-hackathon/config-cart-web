@@ -1,0 +1,122 @@
+<cc-navbar />
+
+<div class="auth-page">
+  <div class="auth-card">
+
+    <!-- Login -->
+    <ng-container *ngIf="mode() === 'login'">
+      <h1 class="auth-card__title">Welcome back</h1>
+      <p class="auth-card__sub">Sign in to your account</p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="auth-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" autocomplete="email" />
+          <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Enter a valid email</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="current-password" />
+          <button mat-icon-button matSuffix type="button" (click)="showPassword.update(v => !v)">
+            <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">Min 8 characters</mat-error>
+        </mat-form-field>
+
+        <div class="auth-form__forgot">
+          <button type="button" mat-button color="warn" (click)="setMode('forgot')">Forgot password?</button>
+        </div>
+
+        <div *ngIf="error()" class="auth-form__error">{{ error() }}</div>
+
+        <button mat-flat-button color="warn" type="submit" class="auth-form__submit" [disabled]="loading() || loginForm.invalid">
+          {{ loading() ? 'Signing in...' : 'Sign In' }}
+        </button>
+      </form>
+
+      <p class="auth-card__switch">
+        Don't have an account?
+        <button mat-button color="warn" type="button" (click)="setMode('register')">Register</button>
+      </p>
+    </ng-container>
+
+    <!-- Register -->
+    <ng-container *ngIf="mode() === 'register'">
+      <h1 class="auth-card__title">Create account</h1>
+      <p class="auth-card__sub">Join us today</p>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onRegister()" class="auth-form">
+        <div class="auth-form__row">
+          <mat-form-field appearance="outline">
+            <mat-label>First Name</mat-label>
+            <input matInput formControlName="firstName" />
+            <mat-error *ngIf="registerForm.get('firstName')?.hasError('required')">Required</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Last Name</mat-label>
+            <input matInput formControlName="lastName" />
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" />
+          <mat-error *ngIf="registerForm.get('email')?.hasError('email')">Enter a valid email</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput [type]="showPassword() ? 'text' : 'password'" formControlName="password" />
+          <button mat-icon-button matSuffix type="button" (click)="showPassword.update(v => !v)">
+            <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-hint>Minimum 8 characters</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Phone (optional)</mat-label>
+          <input matInput formControlName="phone" maxlength="10" />
+        </mat-form-field>
+
+        <div *ngIf="error()" class="auth-form__error">{{ error() }}</div>
+
+        <button mat-flat-button color="warn" type="submit" class="auth-form__submit" [disabled]="loading() || registerForm.invalid">
+          {{ loading() ? 'Creating account...' : 'Create Account' }}
+        </button>
+      </form>
+
+      <p class="auth-card__switch">
+        Already have an account?
+        <button mat-button color="warn" type="button" (click)="setMode('login')">Sign In</button>
+      </p>
+    </ng-container>
+
+    <!-- Forgot Password -->
+    <ng-container *ngIf="mode() === 'forgot'">
+      <h1 class="auth-card__title">Reset password</h1>
+      <p class="auth-card__sub">Enter your email and we'll send a reset link</p>
+
+      <form [formGroup]="forgotForm" (ngSubmit)="onForgotPassword()" class="auth-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" />
+        </mat-form-field>
+
+        <div *ngIf="error()" class="auth-form__error">{{ error() }}</div>
+        <div *ngIf="successMsg()" class="auth-form__success">{{ successMsg() }}</div>
+
+        <button mat-flat-button color="warn" type="submit" class="auth-form__submit" [disabled]="loading() || forgotForm.invalid">
+          {{ loading() ? 'Sending...' : 'Send Reset Link' }}
+        </button>
+      </form>
+
+      <p class="auth-card__switch">
+        <button mat-button color="warn" type="button" (click)="setMode('login')">← Back to login</button>
+      </p>
+    </ng-container>
+
+  </div>
+</div>
+
+<cc-footer />

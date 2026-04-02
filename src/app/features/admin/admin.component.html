@@ -1,0 +1,114 @@
+<cc-navbar />
+
+<div class="admin">
+  <div class="admin__inner">
+    <h1 class="admin__title">Admin Dashboard</h1>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div *ngFor="let kpi of kpis()" class="kpi-card" [style.border-top-color]="kpi.color">
+        <div class="kpi-card__icon" [style.background-color]="kpi.color + '15'">
+          <mat-icon [style.color]="kpi.color">{{ kpi.icon }}</mat-icon>
+        </div>
+        <div>
+          <p class="kpi-card__value">{{ kpi.value }}</p>
+          <p class="kpi-card__label">{{ kpi.label }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <mat-tab-group>
+
+      <!-- Orders Tab -->
+      <mat-tab label="Orders">
+        <div class="admin__tab-content">
+          <table mat-table [dataSource]="orders()" class="admin-table">
+            <ng-container matColumnDef="orderNumber">
+              <th mat-header-cell *matHeaderCellDef>Order #</th>
+              <td mat-cell *matCellDef="let order">{{ order.orderNumber }}</td>
+            </ng-container>
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Status</th>
+              <td mat-cell *matCellDef="let order">
+                <mat-chip [class]="'status-chip status-chip--' + order.status.toLowerCase()">{{ order.status }}</mat-chip>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="total">
+              <th mat-header-cell *matHeaderCellDef>Total</th>
+              <td mat-cell *matCellDef="let order">{{ order.total | ccCurrency }}</td>
+            </ng-container>
+            <ng-container matColumnDef="paymentStatus">
+              <th mat-header-cell *matHeaderCellDef>Payment</th>
+              <td mat-cell *matCellDef="let order">{{ order.paymentStatus }}</td>
+            </ng-container>
+            <ng-container matColumnDef="createdAt">
+              <th mat-header-cell *matHeaderCellDef>Date</th>
+              <td mat-cell *matCellDef="let order">{{ order.createdAt | date:'mediumDate' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Actions</th>
+              <td mat-cell *matCellDef="let order">
+                <button mat-icon-button (click)="updateOrderStatus(order.id, 'CONFIRMED')" matTooltip="Confirm">
+                  <mat-icon>check_circle</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="orderColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: orderColumns;"></tr>
+          </table>
+        </div>
+      </mat-tab>
+
+      <!-- Products Tab -->
+      <mat-tab label="Products">
+        <div class="admin__tab-content">
+          <div class="admin__tab-header">
+            <a mat-flat-button color="warn" routerLink="/admin/products/new">
+              <mat-icon>add</mat-icon> Add Product
+            </a>
+          </div>
+          <table mat-table [dataSource]="products()" class="admin-table">
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>Name</th>
+              <td mat-cell *matCellDef="let p">{{ p.name }}</td>
+            </ng-container>
+            <ng-container matColumnDef="sku">
+              <th mat-header-cell *matHeaderCellDef>SKU</th>
+              <td mat-cell *matCellDef="let p">{{ p.sku }}</td>
+            </ng-container>
+            <ng-container matColumnDef="basePrice">
+              <th mat-header-cell *matHeaderCellDef>Price</th>
+              <td mat-cell *matCellDef="let p">{{ p.basePrice | ccCurrency }}</td>
+            </ng-container>
+            <ng-container matColumnDef="category">
+              <th mat-header-cell *matHeaderCellDef>Category</th>
+              <td mat-cell *matCellDef="let p">{{ p.category?.name }}</td>
+            </ng-container>
+            <ng-container matColumnDef="isActive">
+              <th mat-header-cell *matHeaderCellDef>Active</th>
+              <td mat-cell *matCellDef="let p">
+                <mat-icon [style.color]="p.isActive ? '#16a34a' : '#9ca3af'">
+                  {{ p.isActive ? 'check_circle' : 'cancel' }}
+                </mat-icon>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Actions</th>
+              <td mat-cell *matCellDef="let p">
+                <button mat-icon-button [routerLink]="['/admin/products', p.id, 'edit']">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="productColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: productColumns;"></tr>
+          </table>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  </div>
+</div>
+
+<cc-footer />

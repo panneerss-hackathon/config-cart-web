@@ -1,0 +1,119 @@
+<cc-navbar />
+
+<div class="product-detail" *ngIf="!loading(); else loadingSkeleton">
+  <div class="product-detail__inner" *ngIf="product() as p">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a routerLink="/" class="breadcrumb__link">Home</a>
+      <mat-icon class="breadcrumb__sep">chevron_right</mat-icon>
+      <a routerLink="/products" class="breadcrumb__link">Products</a>
+      <mat-icon class="breadcrumb__sep">chevron_right</mat-icon>
+      <span class="breadcrumb__current">{{ p.name }}</span>
+    </nav>
+
+    <div class="product-detail__layout">
+
+      <!-- Image Gallery -->
+      <div class="gallery">
+        <div class="gallery__main">
+          <img [src]="primaryImage" [alt]="p.name" class="gallery__main-img" />
+          <span *ngIf="p.salePrice" class="gallery__badge">SALE</span>
+        </div>
+        <div class="gallery__thumbs">
+          <button *ngFor="let img of p.images; let i = index"
+                  class="gallery__thumb" [class.active]="selectedImageIndex() === i"
+                  (click)="selectedImageIndex.set(i)">
+            <img [src]="img.url" [alt]="img.altText || p.name" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info">
+        <p class="product-info__category">{{ p.category?.name }}</p>
+        <h1 class="product-info__name">{{ p.name }}</h1>
+
+        <div class="product-info__rating" *ngIf="p.rating">
+          <span class="stars">{{ '★'.repeat(p.rating) }}{{ '☆'.repeat(5 - p.rating) }}</span>
+          <span class="count">({{ p.reviewCount }} reviews)</span>
+        </div>
+
+        <div class="product-info__pricing">
+          <span class="price">{{ currentPrice | ccCurrency }}</span>
+          <span *ngIf="p.salePrice" class="price--original">{{ p.basePrice | ccCurrency }}</span>
+          <span *ngIf="p.salePrice" class="price--discount">
+            {{ ((p.basePrice - p.salePrice) / p.basePrice * 100) | number:'1.0-0' }}% off
+          </span>
+        </div>
+
+        <!-- Variants -->
+        <div *ngFor="let type of variantTypes" class="product-info__variants">
+          <p class="product-info__variant-label">{{ type | titlecase }}:
+            <strong>{{ selectedAttributes()[type] }}</strong>
+          </p>
+          <div class="product-info__chips">
+            <button *ngFor="let val of getAttributeValues(type)"
+                    class="chip" [class.active]="isAttributeSelected(type, val)"
+                    (click)="selectAttribute(type, val)">
+              {{ val }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Quantity -->
+        <div class="product-info__qty">
+          <span class="product-info__qty-label">Quantity:</span>
+          <div class="qty-stepper">
+            <button mat-icon-button (click)="adjustQuantity(-1)" [disabled]="quantity() <= 1">
+              <mat-icon>remove</mat-icon>
+            </button>
+            <span class="qty-stepper__value">{{ quantity() }}</span>
+            <button mat-icon-button (click)="adjustQuantity(1)">
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="product-info__actions">
+          <button mat-flat-button color="warn" class="product-info__add-btn"
+                  [disabled]="cartStore.loading()" (click)="addToCart()">
+            <mat-icon>shopping_cart</mat-icon>
+            {{ cartStore.loading() ? 'Adding...' : 'Add to Cart' }}
+          </button>
+          <button *ccFeature="'wishlist'" mat-stroked-button class="product-info__wishlist-btn">
+            <mat-icon>favorite_border</mat-icon> Wishlist
+          </button>
+        </div>
+
+        <!-- Meta -->
+        <div class="product-info__meta">
+          <span class="product-info__sku">SKU: {{ p.sku }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs: Description / Reviews -->
+    <mat-tab-group class="product-tabs">
+      <mat-tab label="Description">
+        <div class="product-tabs__content">
+          <p>{{ p.description || 'No description available.' }}</p>
+        </div>
+      </mat-tab>
+      <mat-tab *ccFeature="'reviews'" label="Reviews">
+        <div class="product-tabs__content">
+          <p>No reviews yet.</p>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>
+
+<ng-template #loadingSkeleton>
+  <div class="product-detail__inner">
+    <div class="skeleton skeleton--gallery"></div>
+  </div>
+</ng-template>
+
+<cc-footer />

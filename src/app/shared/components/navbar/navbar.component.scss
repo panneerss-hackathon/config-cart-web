@@ -1,0 +1,247 @@
+.navbar {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  &__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  &__logo-icon {
+    background: var(--accent, #e63946);
+    color: #fff;
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  &__logo-text {
+    color: var(--primary-color, #1d3557);
+    font-weight: 700;
+    font-size: 1.25rem;
+  }
+
+  &__search {
+    flex: 1;
+    max-width: 480px;
+    display: none;
+    position: relative;
+
+    @media (min-width: 768px) {
+      display: flex;
+    }
+  }
+
+  &__search-input {
+    width: 100%;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 8px 44px 8px 16px;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: var(--accent, #e63946);
+    }
+  }
+
+  &__search-btn {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6b7280;
+  }
+
+  &__links {
+    display: none;
+    align-items: center;
+    gap: 24px;
+
+    @media (min-width: 1024px) {
+      display: flex;
+    }
+  }
+
+  &__link {
+    color: #374151;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+
+    &:hover, &.active {
+      color: var(--accent, #e63946);
+    }
+  }
+
+  &__chevron {
+    font-size: 1rem !important;
+    height: 1rem !important;
+    width: 1rem !important;
+  }
+
+  &__dropdown {
+    position: relative;
+
+    &:hover &-menu {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  &__dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    min-width: 160px;
+    padding: 8px 0;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  &__dropdown-item {
+    display: block;
+    padding: 8px 16px;
+    color: #374151;
+    font-size: 0.875rem;
+    text-decoration: none;
+
+    &:hover {
+      background: #f8f9fa;
+      color: var(--accent, #e63946);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  &__action-btn {
+    color: #374151;
+    text-decoration: none;
+  }
+
+  &__action-btn--mobile {
+    @media (min-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__hamburger {
+    @media (min-width: 1024px) {
+      display: none !important;
+    }
+  }
+
+  &__category-bar {
+    background: var(--primary-color, #1d3557);
+    display: none;
+
+    @media (min-width: 1024px) {
+      display: block;
+    }
+  }
+
+  &__category-bar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: 40px;
+    overflow-x: auto;
+  }
+
+  &__category-link {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      color: #fff;
+    }
+
+    &--all {
+      margin-left: auto;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  &__mobile-menu {
+    display: none;
+    flex-direction: column;
+    border-top: 1px solid #e5e7eb;
+    padding: 12px 24px;
+
+    &.open {
+      display: flex;
+    }
+
+    @media (min-width: 1024px) {
+      display: none !important;
+    }
+  }
+
+  &__mobile-search {
+    margin-bottom: 8px;
+
+    .navbar__search-input {
+      display: block;
+    }
+  }
+
+  &__mobile-link {
+    display: block;
+    padding: 10px 0;
+    color: #374151;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid #f3f4f6;
+
+    &:hover {
+      color: var(--accent, #e63946);
+    }
+  }
+}

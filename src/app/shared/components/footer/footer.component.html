@@ -1,0 +1,53 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__grid">
+
+      <!-- Brand -->
+      <div class="footer__brand">
+        <a routerLink="/" class="footer__logo">
+          <div class="footer__logo-icon">CC</div>
+          <span>{{ configStore.tenantName() || 'ConfigCart' }}</span>
+        </a>
+        <p class="footer__tagline">{{ configStore.branding()?.tagline }}</p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Facebook"><mat-icon>facebook</mat-icon></a>
+          <a href="#" class="footer__social-link" aria-label="Instagram"><mat-icon>photo_camera</mat-icon></a>
+          <a href="#" class="footer__social-link" aria-label="Twitter"><mat-icon>share</mat-icon></a>
+        </div>
+      </div>
+
+      <!-- Shop -->
+      <div class="footer__col">
+        <h4 class="footer__col-title">Shop</h4>
+        <a routerLink="/products" class="footer__col-link">All Products</a>
+        <a [routerLink]="['/products']" [queryParams]="{ category: 'Fashion' }" class="footer__col-link">Fashion</a>
+        <a [routerLink]="['/products']" [queryParams]="{ category: 'Electronics' }" class="footer__col-link">Electronics</a>
+        <a [routerLink]="['/products']" [queryParams]="{ category: 'Home' }" class="footer__col-link">Home & Decor</a>
+        <a [routerLink]="['/products']" [queryParams]="{ category: 'Sports' }" class="footer__col-link">Sports</a>
+      </div>
+
+      <!-- Account -->
+      <div class="footer__col">
+        <h4 class="footer__col-title">Account</h4>
+        <a routerLink="/auth/login" class="footer__col-link">Login / Register</a>
+        <a routerLink="/account/profile" class="footer__col-link">My Profile</a>
+        <a routerLink="/account/orders" class="footer__col-link">Order History</a>
+        <a routerLink="/cart" class="footer__col-link">Shopping Cart</a>
+      </div>
+
+      <!-- Support -->
+      <div class="footer__col">
+        <h4 class="footer__col-title">Support</h4>
+        <a href="#" class="footer__col-link">Help Center</a>
+        <a href="#" class="footer__col-link">Track Order</a>
+        <a href="#" class="footer__col-link">Returns Policy</a>
+        <a href="#" class="footer__col-link">Contact Us</a>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; {{ year }} {{ configStore.tenantName() || 'ConfigCart' }}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

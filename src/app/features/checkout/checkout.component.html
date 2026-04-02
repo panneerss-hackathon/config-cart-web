@@ -1,0 +1,132 @@
+<cc-navbar />
+
+<div class="checkout">
+  <div class="checkout__inner">
+    <h1 class="checkout__title">Checkout</h1>
+
+    <div class="checkout__layout">
+
+      <!-- Stepper -->
+      <div class="checkout__steps">
+        <mat-stepper orientation="vertical" #stepper>
+
+          <!-- Step 1: Address -->
+          <mat-step label="Shipping Address" [stepControl]="addressForm">
+            <form [formGroup]="addressForm" class="step-form">
+              <div class="step-form__grid">
+                <mat-form-field appearance="outline">
+                  <mat-label>Address Line 1</mat-label>
+                  <input matInput formControlName="line1" placeholder="Street, Building" />
+                  <mat-error *ngIf="addressForm.get('line1')?.hasError('required')">Required</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Address Line 2 (optional)</mat-label>
+                  <input matInput formControlName="line2" placeholder="Apartment, Floor" />
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>City</mat-label>
+                  <input matInput formControlName="city" />
+                  <mat-error *ngIf="addressForm.get('city')?.hasError('required')">Required</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>State</mat-label>
+                  <input matInput formControlName="state" />
+                  <mat-error *ngIf="addressForm.get('state')?.hasError('required')">Required</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>PIN Code</mat-label>
+                  <input matInput formControlName="postalCode" maxlength="6" />
+                  <mat-error *ngIf="addressForm.get('postalCode')?.hasError('pattern')">Enter valid 6-digit PIN</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" *ngIf="addressForm.contains('phone')">
+                  <mat-label>Phone</mat-label>
+                  <input matInput formControlName="phone" maxlength="10" />
+                  <mat-error *ngIf="addressForm.get('phone')?.hasError('pattern')">Enter valid 10-digit number</mat-error>
+                </mat-form-field>
+              </div>
+
+              <div class="step-form__actions">
+                <button mat-flat-button color="warn" matStepperNext [disabled]="addressForm.invalid">
+                  Continue <mat-icon>arrow_forward</mat-icon>
+                </button>
+              </div>
+            </form>
+          </mat-step>
+
+          <!-- Step 2: Delivery -->
+          <mat-step label="Delivery Method">
+            <div class="delivery-methods">
+              <div *ngFor="let method of deliveryMethods" class="delivery-card"
+                   [class.selected]="selectedDelivery()?.id === method.id"
+                   (click)="selectedDelivery.set(method)">
+                <mat-icon class="delivery-card__icon">{{ method.price === 0 ? 'local_shipping' : 'delivery_dining' }}</mat-icon>
+                <div class="delivery-card__info">
+                  <p class="delivery-card__label">{{ method.label }}</p>
+                  <p class="delivery-card__days">Delivery in {{ method.days }} days</p>
+                  <p class="delivery-card__min" *ngIf="method.minOrder">Min order: {{ method.minOrder | ccCurrency }}</p>
+                </div>
+                <div class="delivery-card__price">
+                  {{ method.price === 0 ? 'FREE' : (method.price | ccCurrency) }}
+                </div>
+              </div>
+            </div>
+            <div class="step-form__actions">
+              <button mat-stroked-button matStepperPrevious>Back</button>
+              <button mat-flat-button color="warn" matStepperNext>Continue <mat-icon>arrow_forward</mat-icon></button>
+            </div>
+          </mat-step>
+
+          <!-- Step 3: Payment -->
+          <mat-step label="Payment">
+            <div class="payment-methods">
+              <div *ngFor="let method of paymentMethods" class="payment-card"
+                   [class.selected]="selectedPayment() === method"
+                   (click)="selectedPayment.set(method)">
+                <mat-icon>{{ method === 'cod' ? 'money' : 'credit_card' }}</mat-icon>
+                <span>{{ method === 'cod' ? 'Cash on Delivery' : 'Mock Pay (Test)' }}</span>
+              </div>
+            </div>
+
+            <div class="step-form__actions">
+              <button mat-stroked-button matStepperPrevious>Back</button>
+              <button mat-flat-button color="warn" [disabled]="placing()" (click)="placeOrder()">
+                {{ placing() ? 'Placing Order...' : 'Place Order' }}
+              </button>
+            </div>
+
+            <div *ngIf="error()" class="checkout__error">{{ error() }}</div>
+          </mat-step>
+
+        </mat-stepper>
+      </div>
+
+      <!-- Order Summary -->
+      <aside class="checkout__summary">
+        <h3>Order Summary</h3>
+        <div *ngFor="let item of cartStore.items()" class="summary-item">
+          <span class="summary-item__name">{{ item.name }} × {{ item.quantity }}</span>
+          <span>{{ item.subtotal | ccCurrency }}</span>
+        </div>
+        <mat-divider style="margin: 16px 0;" />
+        <div class="summary-row">
+          <span>Subtotal</span><span>{{ cartStore.subtotal() | ccCurrency }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span>{{ selectedDelivery()?.price === 0 ? 'FREE' : ((selectedDelivery()?.price ?? 49) | ccCurrency) }}</span>
+        </div>
+        <div class="summary-total">
+          <span>Total</span><span>{{ total | ccCurrency }}</span>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</div>
+
+<cc-footer />
